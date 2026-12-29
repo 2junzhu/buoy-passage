@@ -1,0 +1,10 @@
+[
+  {"frame":0, "type":"start"},
+  {"frame":10, "type":"select", "index":0},
+  {"frame":20, "type":"move", "x":322, "y":254},
+  {"frame":150, "type":"deploy", "lane":"north"},
+  {"frame":200, "type":"select", "index":1},
+  {"frame":210, "type":"move", "x":322, "y":364},
+  {"frame":500, "type":"deploy", "lane":"south"},
+  {"frame":900, "type":"deploy", "lane":"north"}
+]

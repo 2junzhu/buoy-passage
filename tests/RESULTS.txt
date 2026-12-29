@@ -1,0 +1,25 @@
+Node.js 26.15.0
+$ node tests/verify.cjs
+PASS 01 出生表、抵达岔口、等待截止与两次搁浅
+PASS 02 点击、航速、改向、边界限制和两艇独立控制
+PASS 03 投放半径、重复点击、替换及库存耗尽
+PASS 04 暂停锁定逻辑、恢复和局中重开
+PASS 05 潮汐边界和正确标色遇封航仍搁浅
+PASS 06 投错颜色、救援消耗、重新引航并获胜
+PASS 07 超出范围不能救援、超时判负
+PASS 08 完整点击序列、三船离港和胜负互斥
+PASS 09 紧急救援边界、等待时间重置和补标失败
+PASS 10 救援后补标，最后一帧离港优先于超时
+PASS 11 非法选择、无效位置、救援与终局输入保护
+PASS 12 两船同时候标时的先到期优先
+PASS 13 涨潮练习空置两次岔口、放行、切换回标准潮
+通过 13 组场景，共 16675 项断言，含逐帧计时核对。
+
+Python 3.13.13 / Playwright 1.60.0
+$ python -X utf8 tests/browser.py
+Browser msedge 159.0.4402.78
+PASS starter / actual canvas input and reset
+PASS desktop / play, positions, commands, pause, dialogs, speed, win and reset
+PASS touch / 6 widths, wrong signal, rescue, loss and reset
+PASS challenge / normal speed, both tide windows, win at 64 s
+PASS no HTTP(S) requests or browser errors
