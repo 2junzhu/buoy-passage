@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="在潮汐切换中调度两艘引航艇，指引三艘商船离港。可离线运行的 Phaser 即时战术游戏。">
+  <title>浮标航道 · Buoy Passage</title>
+  <link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true">
+        <rect x="1" y="1" width="46" height="46" rx="13" fill="#103845"/>
+        <path d="M16 30l5-14h6l5 14Z" fill="#fdc452"/>
+        <path d="M19 22h10l1 4H18Z" fill="#fff7e0"/>
+        <circle cx="24" cy="11" r="3" fill="#ffda6e"/>
+        <path d="M10 32q3 4 7 1t7 0 7 0 7 0M12 38q3 2 6 0t6 0 6 0 6 0M13 10l4 2m14 0 4-2" fill="none" stroke="#9ee2cc" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <div><h1>浮标航道</h1><small>BUOY PASSAGE</small></div>
+    </div>
+    <div class="gauges">
+      <div><span>剩余时间</span><b id="clock">01:15</b></div>
+      <div><span>安全离港</span><b id="safe">0 / 3</b></div>
+      <div><span>累计搁浅</span><b id="ground">0 / 2</b></div>
+    </div>
+    <button class="plain" id="guide" aria-haspopup="dialog">航行手册</button>
+  </header>
+
+  <article>
+    <div id="sea">
+      <div id="result" hidden role="status">
+        <div><span id="banner"></span><h2 id="title"></h2><p id="reason"></p>
+        <button id="again"></button></div>
+      </div>
+    </div>
+    <aside>
+      <section class="plan">
+        <div class="cap"><h2>船舶调度</h2><small id="mode">标准潮</small></div>
+        <div id="list"></div>
+      </section>
+      <section class="tide">
+        <div class="cap"><h2 id="tide"></h2><span id="next"></span></div>
+        <div class="meter" aria-hidden="true"><i id="pin"></i></div>
+        <div class="tide-key"><span>北线封航</span><span>南线封航</span></div>
+        <p>商船抵达岔口读标时判定潮汐。白段全开。</p>
+      </section>
+      <section class="hint">
+        <h2 id="prompt">装载海图中…</h2>
+        <p id="tip"></p>
+      </section>
+      <div class="primary">
+        <button id="challenge" aria-pressed="false">切换到涨潮挑战</button>
+        <button id="go" disabled>开始调度</button>
+      </div>
+    </aside>
+  </article>
+  <div class="rail">
+    <button id="a"><kbd>1</kbd><span>A 艇</span><b id="stockA">●●</b></button>
+    <button id="b"><kbd>2</kbd><span>B 艇</span><b id="stockB">●●</b></button>
+    <button id="north"><kbd>Q</kbd>▲ 放北标</button>
+    <button id="south"><kbd>E</kbd>◆ 放南标</button>
+    <button id="rescue"><kbd>R</kbd><span id="aid">救援 × 1</span></button>
+    <button id="speed" title="点击切换速度">1× 航速</button>
+    <button id="restart" aria-label="重开本局">↺ 重开</button>
+  </div>
+  <footer>
+    <div class="news"><time id="stamp">00:00</time><span id="notice" role="status"></span></div>
+    <button id="log" class="plain" aria-haspopup="dialog">调度日志</button>
+  </footer>
+  <div class="version"><span id="engine">正在启动 Phaser</span><span>望潮岛引航站　/　07</span></div>
+  <noscript>请启用浏览器 JavaScript 后打开本文件。</noscript>
+</main>
+
+<dialog id="handbook" aria-labelledby="rules-title">
+  <div class="cap"><h2 id="rules-title">航行手册</h2><button class="close" aria-label="关闭手册">✕</button></div>
+  <p>75 秒内让三艘商船离港。两次搁浅或超时即失败。点击下方按钮或使用键盘，打开本手册会暂停。</p>
+  <ol>
+    <li><b>选择引航艇。</b> 点击艇身、A / B 按钮或数字 1 / 2。点击海图左侧虚线圈内的水面，艇会驶向目标。也可用方向键微调目标。越过引航区的目标会被拉回边界。</li>
+    <li><b>投放信号。</b> 艇进入圆圈后，按港口投放 ▲ 蓝色北标（Q）或 ◆ 橙色南标（E）。每艇两枚，岔口只留一枚。重复同色不扣库存，换色会耗掉一枚。</li>
+    <li><b>盯住抵达时间。</b> 三船分别在第 11、25、39 秒抵达岔口。抵达时有标就立即读标，标随即消耗。没有标可等 6 秒，这段时间补标会立即读标。船过岔口后不受潮汐影响。</li>
+    <li><b>判断潮汐。</b> 每 20 秒一轮。第 0 至 8 秒封北，10 至 18 秒封南，结束时刻已开放。涨潮挑战从周期第 12 秒开始，必要时先让船等到开闸。</li>
+    <li><b>救援。</b> 错标、封航或等标超时都会搁浅。让任一艇靠近岔口，点击救援（R），再在 6 秒内补标。全局只有一次救援，会清除当前浮标，已发生的搁浅仍计数。</li>
+  </ol>
+  <p>空格开始或暂停。航速可在 1×、2×、4× 之间循环，所有计时均按游戏秒计算。切换到后台自动暂停。重开清除本局进度与日志。</p>
+  <button class="close wide">返回调度台</button>
+</dialog>
+<dialog id="records" aria-labelledby="log-title">
+  <div class="cap"><h2 id="log-title">调度日志</h2><button class="close" aria-label="关闭日志">✕</button></div>
+  <p id="summary"></p><ol id="entries"></ol>
+  <button class="close wide">返回调度台</button>
+</dialog>
+<script src="../vendor/phaser-3.90.0.min.js"></script>
+<script src="../shared/chart.js"></script>
+<script src="../shared/art.js"></script>
+<script src="../shared/sea.js"></script>
+<script src="sim.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>
