@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>浮标航道 · 起始工程</title>
+<style>
+*{box-sizing:border-box}body{color:#113744;background:#f6f2e5;margin:0;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main{max-width:1080px;width:95%;margin:16px auto}h1{font-size:23px;margin:0}header,nav{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+canvas{display:block;width:100%;height:auto;border-radius:10px;cursor:crosshair}
+#sea{padding:3px;background:#153a47;border-radius:13px}
+nav{margin:12px 0}button{background:#113744;color:#fff9df;padding:10px;border:0;border-radius:7px;cursor:pointer;font:inherit;flex:auto}button:hover{background:#126052}
+button[aria-pressed=true]{background:#ffcf67;color:#113744}pre{border-left:3px solid #167778;padding-left:13px;white-space:pre-wrap;overflow-wrap:anywhere}span{font:700 14px monospace}
+</style></head>
+<body><main>
+<header><h1>浮标航道 · 起始工程</h1><span id="engine">正在加载海图</span></header>
+<p id="about">实验台已接通画布与输入。点选艇身、海面或下方按钮可观察指令。当前骨架只预览选艇与目标点，完整调度规则由答题者实现。</p>
+<div id="sea"></div>
+<nav><button id="start">开始</button><button id="a">A 艇</button><button id="b">B 艇</button>
+<button id="north">▲ 放北标</button><button id="south">◆ 放南标</button><button id="rescue">救援</button>
+<button id="pause">暂停</button><button id="resume">继续</button><button id="restart">重开</button></nav>
+<pre id="trace" role="status"></pre>
+<p>在 <code>starter/sim.js</code> 中补全规则。地图配置在 <code>shared/chart.js</code>，验收说明见 <a href="../docs/BRIEF.md">任务书</a>。</p>
+</main>
+<script src="../vendor/phaser-3.90.0.min.js"></script><script src="../shared/chart.js"></script>
+<script src="../shared/art.js"></script><script src="../shared/sea.js"></script>
+<script src="sim.js"></script><script src="lab.js"></script>
+</body></html>
